@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+/*
+  ACCENT ӨНГӨ — сайтын гол тод өнгө.
+  Логотойгоо тааруулахдаа ЗӨВХӨН энэ 3 мөрийг солино.
+  Жишээ: orange → amber, yellow, lime, sky гэх мэт Tailwind-ийн өнгө.
+  Үүний дараа "bg-accent", "text-accent", "border-accent" класс бүх газар автоматаар солигдоно.
+*/
+@theme {
+  /* Логоны өнгөнүүд: улбар шар (#EE9230) ба хар хөх (#191640) */
+  --color-accent: #ee9230;
+  --color-accent-dark: #d27b1c;
+  --color-accent-light: #fdf1e4;
+
+  --color-ink: #0d0c20; /* хамгийн бараан дэвсгэр */
+  --color-ink-2: #161532; /* карт, самбар */
+  --color-ink-3: #232150; /* хүрээ, hover */
+  --color-navy: #191640; /* логоны хар хөх */
+  --color-cream: #f5f1ea; /* цайвар хэсгүүдийн дэвсгэр */
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* Гарчгийн serif фонт (кирилл үсэгтэй) */
+  --font-display: var(--font-playfair), ui-serif, Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-zinc-900 antialiased;
+}
+
+/* Hero, stats зэрэгт ашиглах шилэн (glass) самбар */
+.glass {
+  background: rgb(13 12 32 / 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* "Инженерийн" мэдрэмж өгөх торон (grid paper) дэвсгэр */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-grid-light {
+  background-image:
+    linear-gradient(to right, rgb(0 0 0 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(0 0 0 / 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}

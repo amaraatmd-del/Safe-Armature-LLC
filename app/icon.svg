@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Түр зуурын favicon (шулуун арматур). Лого бэлэн болоход app/icon.svg-г солино. -->
+  <rect width="32" height="32" rx="6" fill="#18181b"/>
+  <rect x="5" y="13" width="22" height="6" rx="1" fill="#f97316"/>
+  <path d="M10 13v6M15 13v6M20 13v6" stroke="#18181b" stroke-width="1.5"/>
+</svg>
