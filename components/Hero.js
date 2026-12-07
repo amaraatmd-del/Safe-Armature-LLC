@@ -1,5 +1,5 @@
 "use client";
-// Нүүр хуудасны Hero: бүтэн дэлгэцийн видео scroll-оор урагшилна (scroll-scrub).
+// Нүүр хуудасны Hero: бүтэн дэлгэцийн видео автоматаар, дуугүй, давтагдаж тоглоно.
 // Видеоны агуулга: манай шулуун полимер арматураар суурь тавигдаж → бетон цутгагдаж → дээр нь байшин бий болно.
 //
 // ВИДЕО ФАЙЛ: public/video/hero.mp4 (16:9, дуугүй, 8–10 сек).
@@ -22,59 +22,34 @@ const STAGES = [
 ];
 
 export default function Hero() {
-  const sectionRef = useRef(null);
   const videoRef = useRef(null);
   const [progress, setProgress] = useState(0);
   const [reduced, setReduced] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
 
   useEffect(() => {
-    // Хөдөлгөөн багасгах тохиргоотой хэрэглэгчид видеог гүйлгэхгүй, зөвхөн зураг харуулна
+    // Хөдөлгөөн багасгах тохиргоотой хэрэглэгчид видеог тоглуулахгүй, зөвхөн зураг харуулна
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setReduced(true);
       return;
     }
 
+    // Үе шатын заагчийг видеоны тоглож буй цэгтэй жигд холбоно
     let frame = 0;
-    const update = () => {
-      frame = 0;
-      const el = sectionRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const scrollable = rect.height - window.innerHeight;
-      const p = Math.min(1, Math.max(0, -rect.top / scrollable));
-      setProgress(p);
-
-      // Видеог тухайн цэг рүү шилжүүлнэ (тоглуулахгүй, зөвхөн байрлалыг нь солино)
+    const tick = () => {
       const v = videoRef.current;
-      if (v && v.duration) {
-        const t = p * (v.duration - 0.05);
-        if (Math.abs(v.currentTime - t) > 0.01) v.currentTime = t;
-      }
+      if (v && v.duration) setProgress(v.currentTime / v.duration);
+      frame = requestAnimationFrame(tick);
     };
-    // requestAnimationFrame — дэлгэц шинэчлэгдэх бүрт нэг л удаа тооцоолно (гүйцэтгэл сайн)
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      cancelAnimationFrame(frame);
-    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   const activeStage = STAGES.findIndex((s) => progress <= s.until);
-  // Текст эхний 40%-д бүрэн харагдаж, дараа нь аажмаар бүдгэрнэ — видео өөрөө ярина
-  const textOpacity = reduced ? 1 : Math.max(0.15, 1 - Math.max(0, progress - 0.4) * 2);
 
   return (
-    <section ref={sectionRef} className={`relative bg-ink ${reduced ? "" : "h-[260vh]"}`}>
-      {/* sticky: section-ийг гүйлгэж дуустал энэ хайрцаг дэлгэцэнд наалдана (top-16 = Header-ийн өндөр) */}
-      <div className="sticky top-16 h-[calc(100svh-4rem)] max-h-[1000px] min-h-[560px] overflow-hidden text-white">
+    <section className="relative bg-ink">
+      <div className="relative h-[calc(100svh-4rem)] max-h-[1000px] min-h-[560px] overflow-hidden text-white">
         {/* ---- Дэвсгэр: poster + видео ---- */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -88,6 +63,8 @@ export default function Hero() {
           <video
             ref={videoRef}
             src={VIDEO_SRC}
+            autoPlay
+            loop
             muted
             playsInline
             preload="auto"
@@ -102,7 +79,7 @@ export default function Hero() {
 
         {/* ---- Текст ---- */}
         <div className="relative mx-auto flex h-full max-w-7xl items-center px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl pb-24" style={{ opacity: textOpacity }}>
+          <div className="max-w-2xl pb-24">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
               Полимер арматур үйлдвэрлэгч · {site.foundedYear} оноос
             </p>
