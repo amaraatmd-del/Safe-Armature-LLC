@@ -70,7 +70,7 @@ export default function ProductCard({ product }) {
         {/* ?diameter=... — contact хуудсан дахь формд диаметрийг урьдчилан сонгоно */}
         <Link
           href={`/contact?diameter=${diameter}`}
-          className="rounded-md bg-zinc-900 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent"
+          className="rounded-md bg-navy px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent"
         >
           Санал авах
         </Link>

@@ -1,9 +1,9 @@
 import Hero from "@/components/Hero";
-import Stats from "@/components/Stats";
-import ProductShowcase from "@/components/ProductShowcase";
-import UseCases from "@/components/UseCases";
-import Process from "@/components/Process";
-import ComparisonTable from "@/components/ComparisonTable";
+import IntroStats from "@/components/IntroStats";
+import AboutBand from "@/components/AboutBand";
+import FeatureRows from "@/components/FeatureRows";
+import ProductRow from "@/components/ProductRow";
+import ApplicationsCarousel from "@/components/ApplicationsCarousel";
 import CtaBanner from "@/components/CtaBanner";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -24,11 +24,11 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <Stats />
-      <ProductShowcase />
-      <UseCases />
-      <Process />
-      <ComparisonTable showLink />
+      <IntroStats />
+      <AboutBand />
+      <FeatureRows />
+      <ProductRow />
+      <ApplicationsCarousel />
       <CtaBanner />
     </>
   );

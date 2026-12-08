@@ -1,42 +1,39 @@
 import Link from "next/link";
 import Logo from "./Logo";
-import { site, navLinks } from "@/lib/site";
+import { site } from "@/lib/site";
 import { PhoneIcon, MapPinIcon, MailIcon } from "./Icons";
 
-// Footer — server компонент (интерактив зүйлгүй тул "use client" хэрэггүй)
+// Footer — цайвар саарал. Дээд мөрөнд лого + холбоо барих товч, дунд нь тайлбартай цэсний баганууд.
+const columns = [
+  { href: "/products", title: "Бүтээгдэхүүн", text: "⌀4–16 мм полимер арматур" },
+  { href: "/comparison", title: "Харьцуулалт", text: "Полимер ба ган арматур" },
+  { href: "/applications", title: "Хэрэглээ", text: "Суурь, зам, хашаа, хүлэмж" },
+  { href: "/calculator", title: "Тооцоолуур", text: "Хэрэгтэй метр, үнийг тооцох" },
+  { href: "/faq", title: "Түгээмэл асуулт", text: "Түгээмэл асуултын хариулт" },
+];
+
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-ink text-zinc-300">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
-        <div className="lg:col-span-2">
-          <Logo dark className="h-14" />
-          <p className="mt-4 max-w-md text-sm leading-relaxed text-zinc-400">
-            {site.name} нь {site.foundedYear} оноос хойш {site.yearsInBusiness} жил тасралтгүй шилэн мяндас
-            полимер арматур нийлүүлж байна. Зэврэхгүй, хөнгөн, ган арматураас 2.5–3 дахин бат бөх.
-          </p>
+    <footer className="bg-cream text-zinc-600">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col items-start justify-between gap-6 border-b border-line py-10 sm:flex-row sm:items-center">
+          <Logo className="h-14" />
+          <Link
+            href="/contact"
+            className="rounded-md bg-navy px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent"
+          >
+            Холбоо барих
+          </Link>
         </div>
 
-        <div>
-          <h3 className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">Цэс</h3>
-          <ul className="mt-4 space-y-2 text-sm">
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href} className="hover:text-accent">
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <Link href="/calculator" className="hover:text-accent">
-                Арматурын тооцоолуур
-              </Link>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">Холбоо барих</h3>
-          <ul className="mt-4 space-y-3 text-sm">
+        <div className="grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-6">
+          {columns.map((c) => (
+            <Link key={c.href} href={c.href} className="group">
+              <p className="font-display font-semibold text-navy group-hover:text-accent">{c.title}</p>
+              <p className="mt-2 text-sm">{c.text}</p>
+            </Link>
+          ))}
+          <ul className="space-y-2 text-sm">
             <li className="flex items-start gap-2">
               <PhoneIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
               {site.phone}
@@ -51,14 +48,12 @@ export default function Footer() {
             </li>
           </ul>
         </div>
-      </div>
 
-      <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-xs text-zinc-500 sm:flex-row sm:justify-between sm:px-6 lg:px-8">
+        <div className="flex flex-col gap-2 border-t border-line py-6 text-xs text-zinc-500 sm:flex-row sm:justify-between">
           <p>
             © {new Date().getFullYear()} {site.name} ({site.nameEn}). Бүх эрх хуулиар хамгаалагдсан.
           </p>
-          <p>Шилэн мяндас полимер арматур</p>
+          <p>Шилэн мяндас полимер арматур үйлдвэрлэгч</p>
         </div>
       </div>
     </footer>

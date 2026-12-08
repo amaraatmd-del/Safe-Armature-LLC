@@ -42,7 +42,7 @@ export default function ContactPage() {
           </div>
 
           {/* Хажуугийн холбоо барих мэдээлэл */}
-          <aside className="h-fit rounded-xl bg-zinc-900 bg-grid p-6 text-white sm:p-8">
+          <aside className="h-fit rounded-xl bg-ink bg-grid p-6 text-white sm:p-8">
             <h2 className="text-xl font-bold">Холбоо барих мэдээлэл</h2>
             <ul className="mt-6 space-y-5">
               {contacts.map(({ icon: Icon, label, value }) => (

@@ -1,143 +1,68 @@
 "use client";
-// Нүүр хуудасны Hero: бүтэн дэлгэцийн видео автоматаар, дуугүй, давтагдаж тоглоно.
-// Видеоны агуулга: манай шулуун полимер арматураар суурь тавигдаж → бетон цутгагдаж → дээр нь байшин бий болно.
+// Нүүр хуудасны Hero: бүтэн дэлгэцийн видео (автоматаар, дуугүй, давтагдаж) дээр
+// зүүн талд ТОМ гарчиг, баруун талд товч тайлбар, доод голд "Алгасах" товч.
 //
-// ВИДЕО ФАЙЛ: public/video/hero.mp4 (16:9, дуугүй, 8–10 сек).
-// Файл байхгүй/ачаалагдаагүй үед poster зураг (public/video/foundation-poster.jpg) харагдана.
+// ВИДЕО ФАЙЛ: public/video/hero.mp4
+// Файл ачаалагдах хүртэл poster зураг (public/images/foundation.jpg) харагдана.
 // АНХААР: видеонд арматур ЗААВАЛ ШУЛУУН байх ёстой — нугалсан, хомуттай кадр байвал ашиглахгүй.
 
-import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import { site } from "@/lib/site";
-import { ArrowRightIcon } from "./Icons";
+import { useEffect, useState } from "react";
+import { ChevronDownIcon } from "./Icons";
 
 const VIDEO_SRC = "/video/hero.mp4";
-const POSTER_SRC = "/video/foundation-poster.jpg";
-
-// Видеоны үе шатууд (progress-ийн хүрээ)
-const STAGES = [
-  { until: 0.34, label: "Полимер арматур" },
-  { until: 0.67, label: "Бетон суурь" },
-  { until: 1, label: "Таны байшин" },
-];
+const POSTER_SRC = "/images/foundation.jpg";
 
 export default function Hero() {
-  const videoRef = useRef(null);
-  const [progress, setProgress] = useState(0);
   const [reduced, setReduced] = useState(false);
-  const [videoReady, setVideoReady] = useState(false);
 
   useEffect(() => {
-    // Хөдөлгөөн багасгах тохиргоотой хэрэглэгчид видеог тоглуулахгүй, зөвхөн зураг харуулна
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setReduced(true);
-      return;
-    }
-
-    // Үе шатын заагчийг видеоны тоглож буй цэгтэй жигд холбоно
-    let frame = 0;
-    const tick = () => {
-      const v = videoRef.current;
-      if (v && v.duration) setProgress(v.currentTime / v.duration);
-      frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
+    // Хөдөлгөөн багасгах тохиргоотой хэрэглэгчид видео тоглуулахгүй, зөвхөн зураг харуулна
+    setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }, []);
 
-  const activeStage = STAGES.findIndex((s) => progress <= s.until);
-
   return (
-    <section className="relative bg-ink">
-      <div className="relative h-[calc(100svh-4rem)] max-h-[1000px] min-h-[560px] overflow-hidden text-white">
-        {/* ---- Дэвсгэр: poster + видео ---- */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={POSTER_SRC}
-          alt=""
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
-            videoReady ? "opacity-0" : "opacity-100"
-          }`}
+    <section className="relative h-svh min-h-[600px] overflow-hidden bg-ink text-white">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={POSTER_SRC} alt="" className="hero-zoom absolute inset-0 h-full w-full object-cover" />
+      {!reduced && (
+        <video
+          src={VIDEO_SRC}
+          poster={POSTER_SRC}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          className="hero-zoom absolute inset-0 h-full w-full object-cover"
         />
-        {!reduced && (
-          <video
-            ref={videoRef}
-            src={VIDEO_SRC}
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="auto"
-            aria-hidden="true"
-            onLoadedData={() => setVideoReady(true)}
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-        )}
-        {/* Текст уншигдахаар зүүн тал болон доод талыг бараан болгоно */}
-        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/75 to-ink/10" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent" />
+      )}
+      {/* Текст уншигдахаар дээд талыг бараан болгоно */}
+      <div className="absolute inset-0 bg-gradient-to-b from-ink/80 via-ink/35 to-ink/50" />
 
-        {/* ---- Текст ---- */}
-        <div className="relative mx-auto flex h-full max-w-7xl items-center px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl pb-24">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
-              Полимер арматур үйлдвэрлэгч · {site.foundedYear} оноос
-            </p>
-
-            <h1 className="mt-6 font-display text-4xl leading-[1.1] sm:text-6xl lg:text-7xl">
-              Бат бөх барилга
-              <br />
-              <span className="text-accent">бат бөх сууриас</span>
-              <br />
-              эхэлдэг.
-            </h1>
-
-            <p className="mt-6 max-w-lg text-base leading-relaxed text-zinc-300 sm:text-lg">
-              Бид шилэн мяндас полимер арматур үйлдвэрлэдэг. Ган арматураас 2.5–3 дахин бат бөх, зэврэхгүй, хөнгөн —
-              таны байшингийн суурь олон жил найдвартай.
-            </p>
-
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-accent px-6 py-3.5 text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-accent-dark"
-              >
-                Үнийн санал авах
-                <ArrowRightIcon />
-              </Link>
-              <Link
-                href="/calculator"
-                className="inline-flex items-center justify-center rounded-md border border-white/30 px-6 py-3.5 text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:border-accent hover:text-accent"
-              >
-                Тооцоолуур
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        {/* ---- Үе шатын заагч (видео хаана явж байгааг харуулна) ---- */}
-        {!reduced && (
-          <div className="absolute inset-x-0 bottom-24 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <ol className="flex max-w-xl gap-4 text-[11px] font-semibold uppercase tracking-widest sm:text-xs">
-              {STAGES.map((s, i) => (
-                <li key={s.label} className="flex-1">
-                  <div className="h-px w-full bg-white/20">
-                    <div
-                      className="h-px bg-accent"
-                      style={{
-                        width: `${Math.min(1, Math.max(0, (progress - (STAGES[i - 1]?.until ?? 0)) / (s.until - (STAGES[i - 1]?.until ?? 0)))) * 100}%`,
-                      }}
-                    />
-                  </div>
-                  <p className={`mt-2 ${i === activeStage ? "text-white" : "text-zinc-500"}`}>
-                    0{i + 1} · {s.label}
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        )}
+      <div className="relative mx-auto grid max-w-7xl gap-6 px-4 pt-32 sm:px-6 sm:pt-40 lg:grid-cols-2 lg:gap-16 lg:px-8">
+        <h1 className="font-display text-4xl font-semibold uppercase leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
+          {/* Мөр бүр доороос ээлжлэн гарч ирнэ */}
+          <span className="hero-line"><span style={{ animationDelay: "0.3s" }}>Бат бөх</span></span>
+          <span className="hero-line"><span style={{ animationDelay: "0.45s" }}>суурийг</span></span>
+          <span className="hero-line"><span className="text-accent" style={{ animationDelay: "0.6s" }}>бүтээнэ</span></span>
+        </h1>
+        <p className="hero-text max-w-md text-sm leading-relaxed text-white/85 sm:text-base lg:justify-self-end lg:pt-3 lg:text-right">
+          Бид 2018 оноос хойш шилэн мяндас полимер арматур үйлдвэрлэж байна. Ган арматураас 2.5–3 дахин бат бөх,
+          зэврэхгүй, хөнгөн арматураар таны барилгын суурь, зам, хашаа олон жил найдвартай.
+        </p>
       </div>
+
+      {/* Дараагийн хэсэг рүү гүйлгэх товч */}
+      <a
+        href="#intro"
+        className="hero-skip absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/90"
+      >
+        <span className="grid h-11 w-11 place-items-center rounded-full bg-accent text-white shadow-lg transition-transform hover:translate-y-0.5">
+          <ChevronDownIcon className="h-5 w-5" />
+        </span>
+        Алгасах
+      </a>
     </section>
   );
 }

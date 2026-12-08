@@ -34,7 +34,7 @@ export default function ProductsPage() {
             </p>
             <Link
               href="/calculator"
-              className="shrink-0 rounded-md bg-zinc-900 px-4 py-2 text-sm font-semibold text-white hover:bg-accent"
+              className="shrink-0 rounded-md bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-accent"
             >
               Тооцоолуур нээх
             </Link>

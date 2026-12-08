@@ -1,4 +1,4 @@
-import { Inter, Playfair_Display } from "next/font/google";
+import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -8,11 +8,11 @@ import { site, baseKeywords } from "@/lib/site";
 // Inter фонт — "cyrillic" subset заавал нэмнэ, эс тэгвээс монгол үсэг өөр фонтоор харагдана.
 // variable — CSS хувьсагч (--font-inter) болгож, globals.css-д ашиглана.
 const inter = Inter({ subsets: ["latin", "cyrillic"], variable: "--font-inter", display: "swap" });
-// Гарчгийн serif фонт — мөн кирилл үсэгтэй
-const playfair = Playfair_Display({
+// Гарчгийн фонт — мөн кирилл үсэгтэй
+const manrope = Manrope({
   subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600"],
-  variable: "--font-playfair",
+  weight: ["500", "600", "700"],
+  variable: "--font-manrope",
   display: "swap",
 });
 
@@ -36,7 +36,7 @@ export const metadata = {
 // Root layout — бүх хуудсыг ороох үндсэн бүтэц (Header + хуудас + Footer)
 export default function RootLayout({ children }) {
   return (
-    <html lang="mn" className={`${inter.variable} ${playfair.variable}`}>
+    <html lang="mn" className={`${inter.variable} ${manrope.variable}`}>
       <body className="flex min-h-screen flex-col font-sans">
         <Header />
         {/* flex-1 — контент бага ч Footer доод талдаа байрлана */}

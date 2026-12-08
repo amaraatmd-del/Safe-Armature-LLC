@@ -194,7 +194,7 @@ export default function Calculator() {
       </form>
 
       {/* ---- Үр дүн ---- */}
-      <div className="rounded-xl bg-zinc-900 bg-grid p-6 text-white sm:p-8 lg:col-span-2" aria-live="polite">
+      <div className="rounded-xl bg-ink bg-grid p-6 text-white sm:p-8 lg:col-span-2" aria-live="polite">
         <p className="text-xs font-semibold uppercase tracking-widest text-zinc-400">Үр дүн</p>
 
         <div className="mt-4">
