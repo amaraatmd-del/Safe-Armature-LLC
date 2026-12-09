@@ -6,10 +6,13 @@ import { PhoneIcon, MapPinIcon, MailIcon } from "./Icons";
 // Footer — цайвар саарал. Дээд мөрөнд лого + холбоо барих товч, дунд нь тайлбартай цэсний баганууд.
 const columns = [
   { href: "/products", title: "Бүтээгдэхүүн", text: "⌀4–16 мм полимер арматур" },
+  { href: "/production", title: "Үйлдвэрлэл", text: "Үйлдвэр, хүчин чадал" },
   { href: "/comparison", title: "Харьцуулалт", text: "Полимер ба ган арматур" },
   { href: "/applications", title: "Хэрэглээ", text: "Суурь, зам, хашаа, хүлэмж" },
-  { href: "/calculator", title: "Тооцоолуур", text: "Хэрэгтэй метр, үнийг тооцох" },
+  { href: "/projects", title: "Төслүүд", text: "Манай арматураар хийгдсэн" },
+  { href: "/calculator", title: "Тооцоолуур", text: "Хэрэгтэй метрийг тооцох" },
   { href: "/faq", title: "Түгээмэл асуулт", text: "Түгээмэл асуултын хариулт" },
+  { href: "/branches", title: "Салбарууд", text: "Борлуулалтын салбарын хаяг, утас" },
 ];
 
 export default function Footer() {
@@ -26,7 +29,7 @@ export default function Footer() {
           </Link>
         </div>
 
-        <div className="grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-6">
+        <div className="grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-5">
           {columns.map((c) => (
             <Link key={c.href} href={c.href} className="group">
               <p className="font-display font-semibold text-navy group-hover:text-accent">{c.title}</p>

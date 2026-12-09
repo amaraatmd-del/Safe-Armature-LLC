@@ -20,7 +20,7 @@ export default function CtaBanner() {
           <div className="relative max-w-xl">
             <h2 className="font-display text-3xl font-semibold sm:text-4xl">Төсөлдөө хэдэн метр арматур хэрэгтэй вэ?</h2>
             <p className="mt-4 text-white/75">
-              Тооцоолуураар диаметр, метрээ гаргаад үнийн санал аваарай. Бид тантай холбогдоно.
+              Тооцоолуураар хэрэгтэй метрээ гаргаад үнийн санал аваарай. Бид тантай холбогдоно.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link

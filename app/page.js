@@ -3,6 +3,7 @@ import IntroStats from "@/components/IntroStats";
 import AboutBand from "@/components/AboutBand";
 import FeatureRows from "@/components/FeatureRows";
 import ProductRow from "@/components/ProductRow";
+import MeshSection from "@/components/MeshSection";
 import ApplicationsCarousel from "@/components/ApplicationsCarousel";
 import CtaBanner from "@/components/CtaBanner";
 import { pageMetadata } from "@/lib/seo";
@@ -28,6 +29,7 @@ export default function HomePage() {
       <AboutBand />
       <FeatureRows />
       <ProductRow />
+      <MeshSection />
       <ApplicationsCarousel />
       <CtaBanner />
     </>

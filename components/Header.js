@@ -40,7 +40,7 @@ export default function Header() {
         <Logo dark={transparent} className="h-11 sm:h-14" />
 
         {/* Компьютерийн цэс: lg (1024px)-ээс дээш харагдана */}
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Үндсэн цэс">
+        <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Үндсэн цэс">
           {navLinks
             .filter((l) => l.href !== "/")
             .map((link) => (
@@ -74,7 +74,7 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setOpen(!open)}
-            className={`rounded-md p-2 lg:hidden ${transparent ? "text-white hover:bg-white/10" : "text-navy hover:bg-cream"}`}
+            className={`rounded-md p-2 xl:hidden ${transparent ? "text-white hover:bg-white/10" : "text-navy hover:bg-cream"}`}
             aria-label={open ? "Цэс хаах" : "Цэс нээх"}
             aria-expanded={open}
           >
@@ -85,7 +85,7 @@ export default function Header() {
 
       {/* Утасны цэс — open үед л харагдана */}
       {open && (
-        <nav className="border-t border-line bg-white lg:hidden" aria-label="Утасны цэс">
+        <nav className="border-t border-line bg-white xl:hidden" aria-label="Утасны цэс">
           <div className="mx-auto flex max-w-7xl flex-col px-4 py-3 sm:px-6">
             {navLinks.map((link) => (
               <Link

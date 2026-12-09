@@ -17,7 +17,7 @@ export default function ContactForm() {
   const [form, setForm] = useState({
     name: "",
     phone: "",
-    diameter: data.products.some((p) => String(p.diameter) === presetDiameter) ? presetDiameter : "",
+    diameter: (data.products.some((p) => String(p.diameter) === presetDiameter) || presetDiameter === "mesh") ? presetDiameter : "",
     amount: presetAmount,
     message: "",
   });
@@ -115,7 +115,7 @@ export default function ContactForm() {
           />
         </Field>
 
-        <Field label="Диаметр" name="diameter">
+        <Field label="Бүтээгдэхүүн" name="diameter">
           <select id="diameter" name="diameter" value={form.diameter} onChange={handleChange} className={inputClass()}>
             <option value="">Сонгох / мэдэхгүй</option>
             {data.products.map((p) => (
@@ -123,6 +123,9 @@ export default function ContactForm() {
                 ⌀{p.diameter} мм (ган ⌀{p.steelEquivalent} мм-тэй дүйцнэ)
               </option>
             ))}
+            <option value="mesh">
+              Бэлэн тор {data.mesh.length}×{data.mesh.width} м
+            </option>
           </select>
         </Field>
 

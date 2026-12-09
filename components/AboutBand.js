@@ -29,7 +29,7 @@ export default function AboutBand() {
           бидний зорилго.
         </p>
         <Link
-          href="/products"
+          href="/production"
           className="mt-8 inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-semibold transition-colors hover:bg-accent-dark"
         >
           Цааш үзэх
